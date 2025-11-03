@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twingle – Neurodiverse-Friendly Portfolio</title>
+<link href="https://fonts.cdnfonts.com/css/opendyslexic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Login Section -->
+<section id="loginSection" class="login-section">
+  <div class="login-container">
+    
+    <!-- Login Card -->
+    <div class="login-card">
+      <h1>Welcome to Twingle 🌈</h1>
+      
+      <input type="text" id="userID" placeholder="Enter your User ID">
+      <span id="userMsg" class="input-msg"></span>
+
+      <input type="password" id="password" placeholder="Enter your Password">
+      <span id="passMsg" class="input-msg"></span>
+
+      <button id="loginBtn">Login</button>
+      <p>Don't have an account? <span id="signupLink">Sign Up</span></p>
+      <p><span id="forgotPassword" class="forgot-password">Forgot Password?</span></p>
+    </div>
+
+    <!-- Features Panel -->
+    <div class="features-panel">
+      <h2>🌈 What is Twingle?</h2>
+      <p>Twingle is a neurodiverse-friendly web app designed to help you:</p>
+      <ul>
+        <li title="Simplify complex text easily"><span class="icon">📝</span> Text Simplification & Summarization</li>
+        <li title="Ask questions and get AI assistance"><span class="icon">💬</span> Chatbot Assistance</li>
+        <li title="Keep track of your work history"><span class="icon">📜</span> History Tracking & Export</li>
+        <li title="Adjust text and layout to your comfort"><span class="icon">⚙️</span> Accessibility Controls</li>
+        <li title="Support for multiple languages"><span class="icon">🌐</span> Multilingual Support (EN/HI/BN)</li>
+        <li title="Your data is private"><span class="icon">🔒</span> Privacy & Local Storage</li>
+      </ul>
+      <p>Experience a calm, intuitive interface made for easy learning and interaction.</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- Signup Section -->
+<section id="signupSection" class="login-section" style="display:none;">
+  <h1>Create an Account</h1>
+  <input type="text" id="newUserID" placeholder="Choose User ID">
+  <span id="newUserMsg" class="input-msg"></span>
+
+  <input type="password" id="newPassword" placeholder="Choose Password">
+  <span id="newPassMsg" class="input-msg"></span>
+
+  <button id="signupBtn">Sign Up</button>
+  <p>Already have an account? <span id="backToLogin">Login Here</span></p>
+</section>
+
+<!-- Main App -->
+<div id="appContainer" style="display:none;">
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-left">
+      <button id="hamburger">&#9776;</button>
+      <h1>Twingle 🌈</h1>
+    </div>
+    <nav class="top-nav">
+      <ul>
+        <li><a href="#home">🏠 Home</a></li>
+        <li><a href="#simplifier">📝 Simplifier</a></li>
+        <li><a href="#chatbot">💬 Chatbot</a></li>
+        <li><a href="#history">📜 History</a></li>
+        <li><a href="#accessibility">⚙️ Accessibility</a></li>
+        <li><a href="#privacy">🔒 Privacy</a></li>
+        <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <h2>📜 History</h2>
+    <div id="historyList"></div>
+    <button id="exportSelected">⬇️ Export Selected</button>
+    <button id="clearHistory">🗑️ Clear All</button>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Home / Portfolio Dashboard -->
+    <section id="home">
+      <h1>🌈 Welcome, <span id="userNameDisplay"></span>!</h1>
+      <p>This is your personalized Twingle dashboard. Explore all features designed for neurodiverse-friendly text simplification, summarization, and AI chat assistance.</p>
+      <div class="portfolio-features">
+        <div class="feature-box">📝 Text Simplifier & Summarizer</div>
+        <div class="feature-box">💬 Chatbot Assistant</div>
+        <div class="feature-box">📜 History Tracking & Export</div>
+        <div class="feature-box">⚙️ Accessibility Controls</div>
+        <div class="feature-box">🌐 Multilingual Support (EN/HI/BN)</div>
+        <div class="feature-box">🔒 Privacy & Local Storage</div>
+      </div>
+    </section>
+
+    <!-- Text Simplifier -->
+    <section id="simplifier">
+      <h2>📝 Text Simplifier & Summarizer</h2>
+      <input type="file" id="fileInput" accept=".txt,.pdf,.docx,image/*"><br>
+      <textarea id="textInput" placeholder="Type or upload your text here..."></textarea><br>
+      <button id="simplifyBtn">✨ Simplify & Summarize</button>
+      <button id="playAudio">🔊 Play Audio</button>
+      <h3>🪄 Simplified Output:</h3>
+      <div id="output">Your simplified and summarized text will appear here...</div>
+    </section>
+
+    <!-- Chatbot -->
+    <section id="chatbot">
+      <h2>💬 Chatbot Assistant</h2>
+      <div id="chatbotWindow"></div>
+      <textarea id="chatInput" placeholder="Ask Twingle anything..."></textarea>
+      <button id="sendChat">Send</button>
+      <button id="chatAudio">🔊 Play Bot Reply</button>
+    </section>
+
+    <!-- History -->
+    <section id="history">
+      <h2>📜 History & Downloads</h2>
+      <button id="toggleSidebar">📁 Toggle Sidebar</button>
+    </section>
+
+    <!-- Accessibility -->
+    <section id="accessibility">
+      <h2>⚙️ Accessibility Settings</h2>
+      <div class="accessibility-controls">
+        <button id="increaseFont">🔎 Larger Text</button>
+        <button id="decreaseFont">🔍 Smaller Text</button>
+        <button id="toggleSpacing">↔️ Line Spacing</button>
+        <button id="toggleCalm">🌤 Calm Mode</button>
+        <select id="languageSelect">
+          <option value="en">🇬🇧 English</option>
+          <option value="hi">🇮🇳 Hindi</option>
+          <option value="bn">🇧🇩 Bengali</option>
+        </select>
+        <button id="toggleDark">🌙 Dark Mode</button>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy">
+      <h2>🔒 Privacy</h2>
+      <p>All data stays in your browser. You can clear all history at any time.</p>
+      <button id="clearAllHistory">🗑️ Clear All History</button>
+    </section>
+  </main>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.4.23/mammoth.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
